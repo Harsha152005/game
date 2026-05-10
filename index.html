@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Garden Universe</title>
+  <style>
+    body { margin:0; background:#0b3d0b; overflow:hidden; }
+    canvas { display:block; }
+    #overlay {
+      position:absolute; top:20px; left:20px; color:white; font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay">🌱 Move your mouse to grow plants</div>
+  <canvas id="garden"></canvas>
+  <script>
+    const canvas = document.getElementById('garden');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let plants = [];
+
+    function drawPlant(x,y){
+      ctx.fillStyle = 'limegreen';
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(x-5,y-30);
+      ctx.lineTo(x+5,y-30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'yellow';
+      ctx.beginPath();
+      ctx.arc(x,y-35,8,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener('mousemove', e=>{
+      plants.push({x:e.clientX,y:e.clientY});
+    });
+
+    function animate(){
+      ctx.fillStyle = 'rgba(11,61,11,0.2)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      plants.forEach(p=>drawPlant(p.x,p.y));
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
